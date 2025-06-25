@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36202.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApp_UnderTheHood", "WebApp_UnderTheHood\WebApp_UnderTheHood.csproj", "{215A1EAA-D7A6-4FEF-AD76-33BA2BFF0C30}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web API", "Web API\Web API.csproj", "{7E98537E-F5D0-4BD6-BB18-E65000F8FB30}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{215A1EAA-D7A6-4FEF-AD76-33BA2BFF0C30}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{215A1EAA-D7A6-4FEF-AD76-33BA2BFF0C30}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{215A1EAA-D7A6-4FEF-AD76-33BA2BFF0C30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7E98537E-F5D0-4BD6-BB18-E65000F8FB30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7E98537E-F5D0-4BD6-BB18-E65000F8FB30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7E98537E-F5D0-4BD6-BB18-E65000F8FB30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7E98537E-F5D0-4BD6-BB18-E65000F8FB30}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
