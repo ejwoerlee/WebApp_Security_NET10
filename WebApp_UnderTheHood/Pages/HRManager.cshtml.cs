@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Newtonsoft.Json;
+using System.Net.Http.Headers;
+using WebApp_UnderTheHood.Authorization;
 using WebApp_UnderTheHood.DTO;
 
 namespace WebApp_UnderTheHood.Pages
@@ -20,8 +23,14 @@ namespace WebApp_UnderTheHood.Pages
 
         public async Task OnGetAsync()
         {
-            var client = httpClientFactory.CreateClient("OurWebAPI");
-            weatherForecastItems = await client.GetFromJsonAsync<List<WeatherForecastDTO>>("WeatherForecast");
+            var httpClient = httpClientFactory.CreateClient("OurWebAPI"); 
+            var res = await httpClient.PostAsJsonAsync("auth", new Credential { UserName = "admin", Password = "password" });
+            res.EnsureSuccessStatusCode();
+            string strJwt = await res.Content.ReadAsStringAsync();
+            var token = JsonConvert.DeserializeObject<JwtToken>(strJwt);
+
+            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token?.AccessToken ?? string.Empty); 
+            weatherForecastItems = await httpClient.GetFromJsonAsync<List<WeatherForecastDTO>>("WeatherForecast") ?? new List<WeatherForecastDTO>();
         }
     }
 }
